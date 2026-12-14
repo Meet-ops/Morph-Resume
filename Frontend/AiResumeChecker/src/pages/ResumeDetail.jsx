@@ -1,6 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Sparkles, ArrowLeft, Loader2, FileText, Download } from "lucide-react";
+import {
+  Sparkles,
+  ArrowLeft,
+  Loader2,
+  FileText,
+  Download,
+  Globe,
+  ShieldCheck,
+  Cpu,
+  Briefcase,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -18,16 +30,20 @@ import { BulletRewrites } from "@/components/analysis/BulletRewrites";
 import { VersionSwitcher } from "@/components/resume/VersionSwitcher";
 import { DiffView } from "@/components/resume/DiffView";
 import { relativeTime } from "@/lib/utils";
+import { useToast } from "@/context/UIContext";
 import {
   useResume,
   useAnalysisForVersion,
   useAnalyzeResume,
   useApplyRewrites,
 } from "@/hooks/useResumes";
+import { useTrackAndMatch } from "@/hooks/useApplications";
+import { jobsApi } from "@/api/jobs";
 
 export default function ResumeDetail() {
   const { id } = useParams();
   const nav = useNavigate();
+  const toast = useToast();
 
   const { data, isLoading, error } = useResume(id);
   const resume = data?.resume;
@@ -50,7 +66,13 @@ export default function ResumeDetail() {
 
   const analyze = useAnalyzeResume(id);
   const applyRewrites = useApplyRewrites(id);
+  const trackApplication = useTrackAndMatch();
+
   const [targetRole, setTargetRole] = useState("");
+  const [jobUrl, setJobUrl] = useState("");
+  const [provider, setProvider] = useState("auto"); // "auto" | "cloud" | "local"
+  const [privacyMode, setPrivacyMode] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [tab, setTab] = useState("score");
 
   async function runAnalyze() {
@@ -58,9 +80,33 @@ export default function ResumeDetail() {
       await analyze.mutateAsync({
         versionId: activeVersionId,
         targetRole: targetRole.trim() || undefined,
+        jobUrl: jobUrl.trim() || undefined,
+        provider,
+        privacyMode,
       });
+      toast.success("Analysis complete!");
     } catch {
       /* surfaced below */
+    }
+  }
+
+  async function handleQuickTrack() {
+    if (!analysis) return;
+    try {
+      await trackApplication.mutateAsync({
+        resumeId: id,
+        versionId: activeVersionId,
+        jobTitle: analysis.jobPosting?.title || targetRole || resume?.title || "Role",
+        company: analysis.jobPosting?.company || "Target Company",
+        location: analysis.jobPosting?.location || "",
+        jobUrl: analysis.jobPosting?.sourceUrl || jobUrl || "",
+        status: "applied",
+        matchScore: analysis.jobMatch?.matchPercentage ?? analysis.atsScore,
+        source: "web",
+      });
+      toast.success("Added to Applications tracker!");
+    } catch (err) {
+      toast.error("Could not track application", err.message);
     }
   }
 
@@ -75,15 +121,16 @@ export default function ResumeDetail() {
         const newVersionId = res.version._id;
         setActiveVersionId(newVersionId);
         setTab("score");
-        // Auto-analyze the new version with the same target role so the user
-        // immediately sees whether their rewrites moved the score.
         try {
           await analyze.mutateAsync({
             versionId: newVersionId,
             targetRole: targetRole.trim() || undefined,
+            jobUrl: jobUrl.trim() || undefined,
+            provider,
+            privacyMode,
           });
         } catch {
-          /* surfaced via analyze.error inside the Run analysis card */
+          /* surfaced via analyze.error */
         }
       }
     } catch {
@@ -142,43 +189,111 @@ export default function ResumeDetail() {
       />
 
       <Card>
-        <div className="flex flex-wrap items-end gap-4 justify-between">
-          <div className="space-y-2">
-            <CardTitle className="text-base">Run analysis</CardTitle>
-            <CardDescription>
-              Score this version with Gemini and get issues, strengths, and rewrites.
-            </CardDescription>
-            <VersionSwitcher
-              versions={versions}
-              activeId={activeVersionId}
-              onChange={setActiveVersionId}
-            />
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-end gap-4 justify-between">
+            <div className="space-y-2">
+              <CardTitle className="text-base">Reasoning & Alignment Layer</CardTitle>
+              <CardDescription>
+                Score ATS readiness with Cloud AI or Local Privacy-Preserving engine against live job postings.
+              </CardDescription>
+              <VersionSwitcher
+                versions={versions}
+                activeId={activeVersionId}
+                onChange={setActiveVersionId}
+              />
+            </div>
+            <div className="flex items-center gap-3 flex-1 min-w-[280px] max-w-[560px]">
+              <Input
+                placeholder="Target role (e.g. Senior Backend Engineer)"
+                value={targetRole}
+                onChange={(e) => setTargetRole(e.target.value)}
+              />
+              <Button
+                variant="accent"
+                size="lg"
+                onClick={runAnalyze}
+                disabled={analyze.isPending || !activeVersionId}
+                className="shrink-0"
+              >
+                {analyze.isPending ? (
+                  <>
+                    <Loader2 size={14} className="animate-spin" /> Analyzing…
+                  </>
+                ) : (
+                  <>
+                    <Sparkles size={14} /> Analyze
+                  </>
+                )}
+              </Button>
+            </div>
           </div>
-          <div className="flex items-center gap-3 flex-1 min-w-[280px] max-w-[520px]">
-            <Input
-              placeholder="Target role (optional, e.g. Senior Frontend Engineer)"
-              value={targetRole}
-              onChange={(e) => setTargetRole(e.target.value)}
-            />
-            <Button
-              variant="accent"
-              size="lg"
-              onClick={runAnalyze}
-              disabled={analyze.isPending || !activeVersionId}
-              className="shrink-0"
+
+          {/* Real-time Job URL Scraper & Privacy Controls */}
+          <div className="pt-2 border-t border-[var(--border)]">
+            <button
+              type="button"
+              onClick={() => setShowAdvanced(!showAdvanced)}
+              className="text-xs font-semibold text-[var(--accent)] flex items-center gap-1.5 hover:underline"
             >
-              {analyze.isPending ? (
-                <>
-                  <Loader2 size={14} className="animate-spin" /> Analyzing…
-                </>
-              ) : (
-                <>
-                  <Sparkles size={14} /> Analyze
-                </>
-              )}
-            </Button>
+              <Globe size={13} />
+              {showAdvanced ? "Hide Real-Time Job Scraper & Privacy Options" : "Scrape Live Job Posting & Privacy Settings"}
+              {showAdvanced ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+            </button>
+
+            {showAdvanced && (
+              <div className="mt-3 p-4 bg-[var(--surface-2)]/40 rounded-2xl border border-[var(--border)] space-y-3">
+                <div>
+                  <label className="text-xs font-medium text-[var(--ink)] block mb-1">
+                    Live Job Description URL (LinkedIn, Indeed, Greenhouse, Lever, etc.)
+                  </label>
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="https://www.linkedin.com/jobs/view/... or https://boards.greenhouse.io/..."
+                      value={jobUrl}
+                      onChange={(e) => setJobUrl(e.target.value)}
+                      className="text-xs"
+                    />
+                  </div>
+                  <p className="text-[11px] text-[var(--ink-muted)] mt-1">
+                    PolyMorph scrapes and analyzes the exact requirements and keywords in real-time.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+                  <div>
+                    <label className="text-xs font-medium text-[var(--ink)] block mb-1">
+                      Reasoning Provider
+                    </label>
+                    <select
+                      value={provider}
+                      onChange={(e) => setProvider(e.target.value)}
+                      className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs text-[var(--ink)]"
+                    >
+                      <option value="auto">Auto (Cloud with Local Fallback)</option>
+                      <option value="local">Local Privacy Model (Ollama / Offline)</option>
+                      <option value="cloud">Cloud AI (Gemini 2.5)</option>
+                    </select>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-5">
+                    <input
+                      type="checkbox"
+                      id="cb-privacy"
+                      checked={privacyMode}
+                      onChange={(e) => setPrivacyMode(e.target.checked)}
+                      className="rounded accent-[var(--accent)]"
+                    />
+                    <label htmlFor="cb-privacy" className="text-xs font-medium text-[var(--ink)] cursor-pointer flex items-center gap-1">
+                      <ShieldCheck size={14} className="text-emerald-500" />
+                      Strict Privacy Mode (Redact candidate PII before processing)
+                    </label>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
+
         {analyze.error && (
           <div className="mt-4 text-xs text-[var(--danger)] bg-[#F8E3E0] rounded-xl px-3 py-2">
             {analyze.error.message}
@@ -203,6 +318,51 @@ export default function ResumeDetail() {
 
       {analysis && (
         <>
+          {/* Real-Time Job Posting & Match Banner */}
+          {(analysis.jobPosting || analysis.jobMatch) && (
+            <Card className="bg-gradient-to-r from-[var(--surface)] to-[var(--surface-2)]/60 border-[var(--accent)]/40 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <Badge tone="accent">Live Job Posting Match</Badge>
+                    {analysis.isLocal ? (
+                      <Badge tone="neutral">🔒 Local Privacy Engine</Badge>
+                    ) : (
+                      <Badge tone="neutral">☁ Cloud AI</Badge>
+                    )}
+                    {analysis.privacyPreserved && (
+                      <Badge tone="success">PII Redacted</Badge>
+                    )}
+                  </div>
+                  <h3 className="text-base font-bold text-[var(--ink)] mt-1">
+                    {analysis.jobPosting?.title || targetRole || "Target Job Position"}
+                  </h3>
+                  <p className="text-xs text-[var(--ink-muted)]">
+                    {analysis.jobPosting?.company || "Company"} {analysis.jobPosting?.location ? `· ${analysis.jobPosting.location}` : ""}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {analysis.jobMatch && (
+                    <div className="text-right">
+                      <div className="text-2xl font-bold font-display text-[var(--accent)]">
+                        {analysis.jobMatch.matchPercentage}%
+                      </div>
+                      <div className="text-[11px] text-[var(--ink-muted)]">
+                        {analysis.jobMatch.alignmentVerdict}
+                      </div>
+                    </div>
+                  )}
+
+                  <Button variant="accent" size="sm" onClick={handleQuickTrack} disabled={trackApplication.isPending}>
+                    <Briefcase size={14} />
+                    {trackApplication.isPending ? "Tracking..." : "Track Application"}
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          )}
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-4">
               <AtsGauge score={analysis.atsScore} delta={0} />

@@ -12,6 +12,7 @@ import Insights from "@/pages/Insights";
 import Versions from "@/pages/Versions";
 import History from "@/pages/History";
 import Settings from "@/pages/Settings";
+import Applications from "@/pages/Applications";
 import { useAuth } from "@/context/AuthContext";
 
 function ProtectedShell() {
@@ -39,6 +40,7 @@ export const router = createBrowserRouter([
       { path: "resumes", element: <Resumes /> },
       { path: "resumes/:id", element: <ResumeDetail /> },
       { path: "resumes/:id/export", element: <ExportPage /> },
+      { path: "applications", element: <Applications /> },
       { path: "insights", element: <Insights /> },
       { path: "versions", element: <Versions /> },
       { path: "history", element: <History /> },

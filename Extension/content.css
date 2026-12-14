@@ -1,0 +1,81 @@
+/* PolyMorph In-Page Widget Styling */
+#polymorph-floating-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  background: #111827;
+  color: #F9FAFB;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#polymorph-floating-widget:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.3);
+  background: #1F2937;
+}
+
+#polymorph-floating-widget .pm-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+#polymorph-floating-widget .pm-text {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#polymorph-floating-widget .pm-btn {
+  background: #10B981;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#polymorph-floating-widget .pm-btn:hover {
+  background: #059669;
+}
+
+#polymorph-notification-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999999;
+  background: #10B981;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-family: sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+  animation: pmFadeIn 0.3s ease-out;
+}
+
+@keyframes pmFadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -26,42 +26,42 @@
 
 :root,
 [data-theme="light"] {
-  --bg: #f4f4f0;
+  --bg: #F8F4E7;
   --surface: #ffffff;
-  --surface-2: #fafaf7;
-  --border: rgba(15, 17, 21, 0.06);
-  --ink: #0f1115;
-  --ink-muted: #6b7280;
-  --accent: #5b7c6a;
-  --accent-strong: #2f4a3a;
-  --accent-soft: #e6efe8;
-  --accent-hero: #2f4a3a;
-  --accent-hero-2: #436354;
-  --success: #4a7a5d;
-  --warning: #c28a3a;
-  --danger: #b5564e;
-  --shadow-card: 0 1px 3px rgba(15, 17, 21, 0.04),
-    0 1px 2px rgba(15, 17, 21, 0.03);
-  --shadow-hover: 0 6px 20px rgba(15, 17, 21, 0.06);
+  --surface-2: #F0EAD8;
+  --border: rgba(78, 52, 46, 0.08);
+  --ink: #2E1F1C;
+  --ink-muted: #7E6C66;
+  --accent: #CC5500;
+  --accent-strong: #4E342E;
+  --accent-soft: rgba(204, 85, 0, 0.12);
+  --accent-hero: #4E342E;
+  --accent-hero-2: #3E2723;
+  --success: #3E7B54;
+  --warning: #CC5500;
+  --danger: #B83A30;
+  --shadow-card: 0 1px 3px rgba(78, 52, 46, 0.06),
+    0 1px 2px rgba(78, 52, 46, 0.04);
+  --shadow-hover: 0 6px 20px rgba(78, 52, 46, 0.10);
 }
 
 [data-theme="dark"] {
-  --bg: #0f1115;
-  --surface: #16181d;
-  --surface-2: #1b1e24;
-  --border: rgba(255, 255, 255, 0.06);
-  --ink: #f2f2ee;
-  --ink-muted: #9aa0a6;
-  --accent: #8fb39c;
-  --accent-strong: #b6cfc0;
-  --accent-soft: rgba(143, 179, 156, 0.12);
-  --accent-hero: #1e3024;
-  --accent-hero-2: #2a4234;
-  --success: #8fb39c;
-  --warning: #d4a86a;
-  --danger: #d4847c;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --bg: #1A1210;
+  --surface: #241A17;
+  --surface-2: #2E221E;
+  --border: rgba(248, 244, 231, 0.08);
+  --ink: #F8F4E7;
+  --ink-muted: #BBAEA8;
+  --accent: #FF7A29;
+  --accent-strong: #FF9654;
+  --accent-soft: rgba(255, 122, 41, 0.16);
+  --accent-hero: #2A1713;
+  --accent-hero-2: #3E221C;
+  --success: #68A880;
+  --warning: #FFA048;
+  --danger: #E06C62;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
 html,

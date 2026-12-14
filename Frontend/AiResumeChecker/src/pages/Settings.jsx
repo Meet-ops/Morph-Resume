@@ -1,14 +1,32 @@
-import { useState } from "react";
-import { Sun, Moon, Check } from "lucide-react";
+import { useState, useEffect } from "react";
+import {
+  Sun,
+  Moon,
+  Check,
+  Cpu,
+  ShieldCheck,
+  Terminal,
+  Copy,
+  ExternalLink,
+  Loader2,
+  Sparkles,
+} from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/Badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/Tabs";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
 import { useToast } from "@/context/UIContext";
 import { authApi } from "@/api/auth";
+import {
+  useModelStatus,
+  useFineTuningStatus,
+  usePrepareDataset,
+  useStartFineTuning,
+} from "@/hooks/useModels";
 import { cn } from "@/lib/utils";
 
 function FieldLabel({ children }) {

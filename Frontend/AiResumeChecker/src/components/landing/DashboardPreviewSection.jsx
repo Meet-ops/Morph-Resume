@@ -225,7 +225,7 @@ function KpiCard({ className = "", icon: Icon, label, value, suffix, delta, acce
     <div
       className={`rounded-2xl p-5 border ${
         accent
-          ? "bg-gradient-to-br from-[#2F4A3A] to-[#1A2B22] border-[rgba(143,179,156,0.3)]"
+          ? "bg-gradient-to-br from-[#4E342E] to-[#251815] border-[rgba(204,85,0,0.35)]"
           : "bg-white/[0.03] border-white/[0.07]"
       } ${className}`}
     >
@@ -234,7 +234,7 @@ function KpiCard({ className = "", icon: Icon, label, value, suffix, delta, acce
           className={`h-7 w-7 rounded-full flex items-center justify-center ${
             accent
               ? "bg-white/15 text-white"
-              : "bg-[rgba(143,179,156,0.14)] text-[#B6CFC0]"
+              : "bg-[rgba(204,85,0,0.18)] text-[#FF9654]"
           }`}
         >
           <Icon size={13} />
@@ -248,7 +248,7 @@ function KpiCard({ className = "", icon: Icon, label, value, suffix, delta, acce
         {suffix && <span className="text-[12px] text-white/45">{suffix}</span>}
       </div>
       {delta && (
-        <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full bg-[rgba(143,179,156,0.14)] text-[#8FB39C] text-[10px] font-semibold tabular">
+        <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full bg-[rgba(204,85,0,0.18)] text-[#FF7A29] text-[10px] font-semibold tabular">
           {delta}
         </div>
       )}
@@ -268,8 +268,8 @@ function AreaChart() {
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-[140px]">
       <defs>
         <linearGradient id="dpAreaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#8FB39C" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#8FB39C" stopOpacity="0" />
+          <stop offset="0%" stopColor="#CC5500" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#CC5500" stopOpacity="0" />
         </linearGradient>
       </defs>
       <motion.path
@@ -283,7 +283,7 @@ function AreaChart() {
       <motion.path
         d={path}
         fill="none"
-        stroke="#B6CFC0"
+        stroke="#FF9654"
         strokeWidth="2.5"
         strokeLinecap="round"
         initial={{ pathLength: 0 }}
@@ -298,7 +298,7 @@ function AreaChart() {
           cy={h - (p / 100) * h}
           r="3.5"
           fill="#16181D"
-          stroke="#B6CFC0"
+          stroke="#FF9654"
           strokeWidth="2"
         />
       ))}

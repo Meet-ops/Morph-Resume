@@ -24,7 +24,7 @@ export function HeroDashboardPreview() {
         className="absolute top-6 left-1/2 -translate-x-1/2 w-[280px] sm:w-[300px] rounded-[22px] border border-white/[0.08] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)] p-5 overflow-hidden"
         style={{
           background:
-            "linear-gradient(160deg, #1F2A24 0%, #16181D 45%, #0F1115 100%)",
+            "linear-gradient(160deg, #2E1E1A 0%, #201513 45%, #140C0A 100%)",
           boxShadow:
             "0 24px 60px -12px rgba(0,0,0,0.6), inset 0 1px 0 0 rgba(255,255,255,0.06)",
         }}
@@ -36,8 +36,8 @@ export function HeroDashboardPreview() {
             </div>
             <div className="text-[11px] text-white/55 mt-0.5">Senior_Frontend.pdf</div>
           </div>
-          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(143,179,156,0.14)] text-[#8FB39C] text-[10px] font-semibold">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#8FB39C]" />
+          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(204,85,0,0.18)] text-[#FF7A29] text-[10px] font-semibold">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF7A29]" />
             Strong
           </div>
         </div>
@@ -46,8 +46,8 @@ export function HeroDashboardPreview() {
           <svg viewBox="0 0 200 120" className="w-full h-auto block">
             <defs>
               <linearGradient id="heroArc" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#8FB39C" />
-                <stop offset="100%" stopColor="#B6CFC0" />
+                <stop offset="0%" stopColor="#CC5500" />
+                <stop offset="100%" stopColor="#FF9654" />
               </linearGradient>
             </defs>
             <path
@@ -78,7 +78,7 @@ export function HeroDashboardPreview() {
         </div>
 
         <div className="mt-3 flex items-center justify-center">
-          <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[rgba(143,179,156,0.16)] text-[#B6CFC0] text-[10px] font-semibold tabular">
+          <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[rgba(204,85,0,0.18)] text-[#FF9654] text-[10px] font-semibold tabular">
             <TrendingUp size={10} strokeWidth={2.5} />
             +18 vs V1
           </div>
@@ -93,7 +93,7 @@ export function HeroDashboardPreview() {
         className="absolute bottom-10 left-0 sm:-left-4 w-[230px] rounded-[18px] backdrop-blur border border-white/[0.08] p-4 overflow-hidden"
         style={{
           background:
-            "linear-gradient(155deg, rgba(31,42,36,0.95) 0%, rgba(22,24,29,0.95) 50%, rgba(15,17,21,0.95) 100%)",
+            "linear-gradient(155deg, rgba(46,30,26,0.95) 0%, rgba(32,21,19,0.95) 50%, rgba(20,12,10,0.95) 100%)",
           boxShadow:
             "0 24px 60px -16px rgba(0,0,0,0.7), inset 0 1px 0 0 rgba(255,255,255,0.05)",
         }}
@@ -142,17 +142,17 @@ export function HeroDashboardPreview() {
         className="absolute bottom-4 right-0 sm:-right-4 w-[260px] rounded-[18px] backdrop-blur border border-white/[0.08] p-4 overflow-hidden"
         style={{
           background:
-            "linear-gradient(155deg, rgba(31,42,36,0.95) 0%, rgba(22,24,29,0.95) 50%, rgba(15,17,21,0.95) 100%)",
+            "linear-gradient(155deg, rgba(46,30,26,0.95) 0%, rgba(32,21,19,0.95) 50%, rgba(20,12,10,0.95) 100%)",
           boxShadow:
             "0 24px 60px -16px rgba(0,0,0,0.7), inset 0 1px 0 0 rgba(255,255,255,0.05)",
         }}
       >
         <div className="flex items-center gap-2 mb-3">
-          <div className="h-6 w-6 rounded-lg bg-[rgba(143,179,156,0.16)] text-[#B6CFC0] flex items-center justify-center">
+          <div className="h-6 w-6 rounded-lg bg-[rgba(204,85,0,0.18)] text-[#FF9654] flex items-center justify-center">
             <Sparkles size={12} />
           </div>
           <div className="text-[11px] font-semibold text-white">AI rewrite</div>
-          <div className="ml-auto inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[rgba(143,179,156,0.16)] text-[#B6CFC0] text-[9px] font-semibold">
+          <div className="ml-auto inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[rgba(204,85,0,0.18)] text-[#FF9654] text-[9px] font-semibold">
             <CheckCircle2 size={9} /> improved
           </div>
         </div>
@@ -165,7 +165,7 @@ export function HeroDashboardPreview() {
         </div>
         <div className="flex items-center gap-1.5 my-2 text-white/30">
           <ArrowRight size={11} />
-          <span className="text-[9px] uppercase tracking-wide text-[#B6CFC0] font-semibold">
+          <span className="text-[9px] uppercase tracking-wide text-[#FF9654] font-semibold">
             After
           </span>
         </div>

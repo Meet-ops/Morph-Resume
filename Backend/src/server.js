@@ -15,6 +15,9 @@ const dashboardRouter = require("./routes/dashboard.js")
 const insightsRouter = require("./routes/insights.js")
 const versionsRouter = require("./routes/versions.js")
 const historyRouter = require("./routes/history.js")
+const jobsRouter = require("./routes/jobs.js")
+const applicationsRouter = require("./routes/applications.js")
+const modelsRouter = require("./routes/models.js")
 
 const app = express()
 
@@ -25,8 +28,8 @@ app.use(
         credentials: true,
     })
 )
-app.use(express.json({ limit: "1mb" }))
-app.use(express.urlencoded({ extended: true, limit: "1mb" }))
+app.use(express.json({ limit: "2mb" }))
+app.use(express.urlencoded({ extended: true, limit: "2mb" }))
 app.use(cookieParser())
 if (!env.isProd) app.use(morgan("dev"))
 
@@ -39,6 +42,11 @@ app.use("/api/dashboard", dashboardRouter);
 app.use("/api/insights", insightsRouter);
 app.use("/api/versions", versionsRouter);
 app.use("/api/history", historyRouter);
+
+// extended reasoning layer, scraper, applications tracker, local fine-tuning
+app.use("/api/jobs", jobsRouter);
+app.use("/api/applications", applicationsRouter);
+app.use("/api/models", modelsRouter);
 
 
 app.use(notFound)

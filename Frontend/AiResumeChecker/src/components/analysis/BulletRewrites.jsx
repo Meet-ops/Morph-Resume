@@ -12,7 +12,7 @@ function GradientNumber({ value, size = 32 }) {
       style={{
         fontSize: size,
         backgroundImage:
-          "linear-gradient(135deg, #B6CFC0 0%, var(--accent) 45%, var(--accent-strong) 100%)",
+          "linear-gradient(135deg, #FF9654 0%, var(--accent) 45%, var(--accent-strong) 100%)",
         WebkitBackgroundClip: "text",
         backgroundClip: "text",
         color: "transparent",

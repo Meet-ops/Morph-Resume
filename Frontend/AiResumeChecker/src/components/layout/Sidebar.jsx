@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import {
   LayoutGrid,
   FileText,
+  Briefcase,
   BarChart3,
   Layers,
   History,
@@ -15,6 +16,7 @@ import AILogo from "./AILogo";
 const NAV = [
   { to: "/dashboard", icon: LayoutGrid, label: "Dashboard" },
   { to: "/resumes", icon: FileText, label: "Resumes" },
+  { to: "/applications", icon: Briefcase, label: "Applications" },
   { to: "/insights", icon: BarChart3, label: "Insights" },
   { to: "/versions", icon: Layers, label: "Versions" },
   { to: "/history", icon: History, label: "History" },

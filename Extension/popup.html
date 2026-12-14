@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolyMorph ATS Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo-mark">P</div>
+        <div class="brand-info">
+          <span class="brand-title">PolyMorph</span>
+          <span class="brand-tag">ATS Tracker</span>
+        </div>
+      </div>
+      <div class="status-indicator" id="connection-badge">
+        <span class="dot"></span>
+        <span class="text">Connecting...</span>
+      </div>
+    </header>
+
+    <!-- Nav Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tab-track">Match & Track</button>
+      <button class="tab-btn" data-tab="tab-apps">Applications</button>
+      <button class="tab-btn" data-tab="tab-settings">Settings</button>
+    </nav>
+
+    <!-- Tab 1: Match & Track -->
+    <main id="tab-track" class="tab-content active">
+      <!-- Current Page Job Card -->
+      <div class="card job-card" id="detected-job-box">
+        <div class="card-label">Active Job Posting</div>
+        <div id="job-loading" class="skeleton-block">Detecting job details from page...</div>
+        <div id="job-info" class="hidden">
+          <h3 id="job-title" class="job-title">Senior Full Stack Engineer</h3>
+          <p id="job-company" class="job-company">Stripe · San Francisco, CA</p>
+          <div class="meta-tags">
+            <span id="job-salary" class="tag hidden"></span>
+            <span id="job-source" class="tag source-tag">LinkedIn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resume Picker -->
+      <div class="form-group">
+        <label for="resume-select">Compare With Resume</label>
+        <select id="resume-select" class="form-select">
+          <option value="">Loading your resumes...</option>
+        </select>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="btn-group">
+        <button id="btn-match" class="btn btn-secondary">
+          <span class="icon">⚡</span> Run ATS Match
+        </button>
+        <button id="btn-track" class="btn btn-primary">
+          <span class="icon">📌</span> Track Application
+        </button>
+      </div>
+
+      <!-- Match Result Box -->
+      <div id="match-result-card" class="card match-card hidden">
+        <div class="match-header">
+          <div>
+            <div class="card-label">ATS Alignment Score</div>
+            <div id="match-score-text" class="match-score">84%</div>
+          </div>
+          <span id="match-verdict" class="badge-verdict">Strong Match</span>
+        </div>
+
+        <div class="skills-section">
+          <div class="skills-title">Matched Skills</div>
+          <div id="matched-skills-chips" class="chips-container"></div>
+        </div>
+
+        <div class="skills-section">
+          <div class="skills-title">Missing Requirements</div>
+          <div id="missing-skills-chips" class="chips-container missing"></div>
+        </div>
+      </div>
+
+      <!-- Status Selection for Tracking -->
+      <div class="form-group mt-3">
+        <label for="app-status-select">Application Status</label>
+        <select id="app-status-select" class="form-select">
+          <option value="applied" selected>Applied</option>
+          <option value="saved">Saved / Bookmarked</option>
+          <option value="interviewing">Interviewing</option>
+          <option value="offer">Offer Received</option>
+        </select>
+      </div>
+    </main>
+
+    <!-- Tab 2: Recent Applications -->
+    <main id="tab-apps" class="tab-content">
+      <div class="section-header">
+        <h4>Recent Applications</h4>
+        <button id="btn-refresh-apps" class="btn-link">Refresh</button>
+      </div>
+      <div id="recent-apps-list" class="apps-list">
+        <div class="empty-state">Loading applications...</div>
+      </div>
+      <div class="footer-action">
+        <button id="btn-open-dashboard" class="btn btn-outline full-width">
+          Open PolyMorph Dashboard ↗
+        </button>
+      </div>
+    </main>
+
+    <!-- Tab 3: Settings -->
+    <main id="tab-settings" class="tab-content">
+      <div class="card">
+        <div class="card-label">PolyMorph API Connection</div>
+        <div class="form-group">
+          <label for="input-api-url">Backend Server URL</label>
+          <input type="text" id="input-api-url" class="form-input" value="http://localhost:5000/api">
+        </div>
+        <div class="form-group">
+          <label for="input-auth-token">Session / API Token</label>
+          <input type="password" id="input-auth-token" class="form-input" placeholder="Paste token or login below">
+        </div>
+        <button id="btn-save-settings" class="btn btn-primary full-width">Save Settings</button>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-label">Quick Account Login</div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" class="form-input" placeholder="user@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••">
+        </div>
+        <button id="btn-popup-login" class="btn btn-secondary full-width">Log In to PolyMorph</button>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-label">Privacy & Execution Engine</div>
+        <label class="toggle-row">
+          <span>Local Privacy-First Mode</span>
+          <input type="checkbox" id="toggle-privacy" checked>
+        </label>
+        <p class="help-text">When enabled, candidate resume data is processed locally with PII redacted.</p>
+      </div>
+    </main>
+
+    <!-- Bottom Message Bar -->
+    <div id="toast-message" class="toast hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

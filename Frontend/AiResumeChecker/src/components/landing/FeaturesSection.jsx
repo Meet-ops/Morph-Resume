@@ -70,13 +70,13 @@ export function FeaturesSection() {
       className="relative px-3 sm:px-6 mt-18 sm:mt-36"
       style={{ maxWidth: 1240, marginLeft: "auto", marginRight: "auto" }}
     >
-      {/* Atmospheric sage glow behind the section header */}
+      {/* Atmospheric warm glow behind the section header */}
       <div
         aria-hidden
         className="absolute -top-20 left-1/2 -translate-x-1/2 w-[900px] h-[480px] pointer-events-none -z-10"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(143,179,156,0.18) 0%, rgba(143,179,156,0.06) 35%, transparent 70%)",
+            "radial-gradient(ellipse at center, rgba(204,85,0,0.16) 0%, rgba(204,85,0,0.04) 35%, transparent 70%)",
           filter: "blur(60px)",
         }}
       />
@@ -90,7 +90,7 @@ export function FeaturesSection() {
             <span
               style={{
                 backgroundImage:
-                  "linear-gradient(120deg, #5B7C6A 0%, #2F4A3A 60%, #5B7C6A 100%)",
+                  "linear-gradient(120deg, #CC5500 0%, #4E342E 60%, #CC5500 100%)",
                 WebkitBackgroundClip: "text",
                 backgroundClip: "text",
                 WebkitTextFillColor: "transparent",
@@ -123,7 +123,7 @@ export function FeaturesSection() {
               className="absolute inset-x-0 top-0 h-px pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(90deg, transparent, rgba(91,124,106,0.25), transparent)",
+                  "linear-gradient(90deg, transparent, rgba(204,85,0,0.25), transparent)",
               }}
             />
 
@@ -133,7 +133,7 @@ export function FeaturesSection() {
               className="absolute -top-24 -right-24 w-[260px] h-[260px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(143,179,156,0.28) 0%, rgba(143,179,156,0) 65%)",
+                  "radial-gradient(circle, rgba(204,85,0,0.20) 0%, rgba(204,85,0,0) 65%)",
                 filter: "blur(20px)",
               }}
             />
@@ -144,9 +144,9 @@ export function FeaturesSection() {
                   className="h-10 w-10 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-[1.06] transition-transform duration-300 text-[var(--accent-strong)]"
                   style={{
                     background:
-                      "linear-gradient(135deg, #EEF5EF 0%, #D9E7DD 100%)",
+                      "linear-gradient(135deg, #FDEEE3 0%, #F5DAC9 100%)",
                     boxShadow:
-                      "inset 0 1px 0 0 rgba(255,255,255,0.7), 0 1px 2px rgba(47,74,58,0.06)",
+                      "inset 0 1px 0 0 rgba(255,255,255,0.7), 0 1px 2px rgba(78,52,46,0.08)",
                   }}
                 >
                   <f.icon size={17} strokeWidth={2.25} />

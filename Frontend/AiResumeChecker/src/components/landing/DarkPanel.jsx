@@ -10,7 +10,7 @@ export function DarkPanel({ className = "", children, glow = true, radius = "rou
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(140deg, #18271F 0%, #2F4A3A 38%, #1A2B22 72%, #0E1812 100%)",
+            "linear-gradient(140deg, #241613 0%, #4E342E 38%, #2A1A16 72%, #140C0A 100%)",
         }}
       />
 
@@ -20,7 +20,7 @@ export function DarkPanel({ className = "", children, glow = true, radius = "rou
             className="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full pointer-events-none"
             style={{
               background:
-                "radial-gradient(circle, rgba(168,196,179,0.45) 0%, transparent 70%)",
+                "radial-gradient(circle, rgba(204,85,0,0.45) 0%, transparent 70%)",
               filter: "blur(60px)",
             }}
             animate={{ x: [0, 30, 0], y: [0, 20, 0], opacity: [0.45, 0.7, 0.45] }}
@@ -30,10 +30,10 @@ export function DarkPanel({ className = "", children, glow = true, radius = "rou
             className="absolute -bottom-40 -left-32 w-[460px] h-[460px] rounded-full pointer-events-none"
             style={{
               background:
-                "radial-gradient(circle, rgba(91,124,106,0.55) 0%, transparent 70%)",
+                "radial-gradient(circle, rgba(248,244,231,0.22) 0%, transparent 70%)",
               filter: "blur(60px)",
             }}
-            animate={{ x: [0, -25, 0], y: [0, -30, 0], opacity: [0.4, 0.65, 0.4] }}
+            animate={{ x: [0, -25, 0], y: [0, -30, 0], opacity: [0.35, 0.6, 0.35] }}
             transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
           />
         </>

@@ -7,4 +7,5 @@ export const authApi = {
   me: () => apiClient.get("/auth/me").then((r) => r.data),
   updateProfile: (payload) => apiClient.patch("/auth/profile", payload).then((r) => r.data),
   changePassword: (payload) => apiClient.patch("/auth/password", payload).then((r) => r.data),
+  getToken: () => apiClient.get("/auth/token").then((r) => r.data),
 };

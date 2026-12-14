@@ -14,6 +14,7 @@ const ResumeVersion = require("../models/ResumeVersion.js")
 const { analyzeLimiter } = require("../middleware/rateLimit.js")
 const Analysis = require("../models/Analysis.js")
 const { analyzeResume } = require("../services/geminiService.js")
+const { processReasoning } = require("../services/reasoningLayer.js")
 
 const { diffText, summarize } = require("../services/diffService.js");
 
@@ -132,6 +133,10 @@ router.delete(
 const analyzeBody = z.object({
     versionId: objectIdSchema.optional(),
     targetRole: z.string().trim().max(120).optional(),
+    jobUrl: z.string().trim().url().optional(),
+    jobDescription: z.string().trim().optional(),
+    provider: z.enum(["cloud", "local", "auto"]).optional().default("auto"),
+    privacyMode: z.boolean().optional().default(false),
 })
 
 router.post(
@@ -157,11 +162,16 @@ router.post(
         if (!versionId) throw ApiError.badRequest("No version to analyze")
         const version = await loadVersion(resume._id, versionId)
 
-        const { analysis, model, promptTokens, responseTokens } =
-            await analyzeResume({
-                rawText: version.rawText,
-                targetRole: req.body.targetRole,
-            });
+        const result = await processReasoning({
+            rawText: version.rawText,
+            targetRole: req.body.targetRole,
+            jobUrl: req.body.jobUrl,
+            jobDescription: req.body.jobDescription,
+            provider: req.body.provider,
+            privacyMode: req.body.privacyMode,
+        });
+
+        const { analysis, model, promptTokens, responseTokens, scrapedJob, jobMatch, isLocal, privacyPreserved } = result;
 
         const saved = await Analysis.create({
             userId: req.user.id,
@@ -176,6 +186,10 @@ router.post(
             keywordsMissing: analysis.keywordsMissing,
             summary: analysis.summary,
             model,
+            isLocal: Boolean(isLocal),
+            privacyPreserved: Boolean(privacyPreserved),
+            jobPosting: scrapedJob || undefined,
+            jobMatch: jobMatch || undefined,
             promptTokens,
             responseTokens,
         });
@@ -183,7 +197,11 @@ router.post(
         version.latestAnalysisId = saved._id;
         await version.save();
 
-        res.status(201).json({ analysis: saved });
+        res.status(201).json({
+            analysis: saved,
+            jobMatch: jobMatch || undefined,
+            scrapedJob: scrapedJob || undefined,
+        });
     })
 )
 
